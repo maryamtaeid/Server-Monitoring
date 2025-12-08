@@ -8,10 +8,11 @@ Server Monitoring System
 2. Maryam Taeid
 3. Liyu Wu
 
-## Description
+## Projektbeschreibung
+### das Ziel des Projekts
 Entwicklung Monitoring Script Datei, die die Vitaldaten einen Ubuntu Server in Echtzeit erfasst, daten in .csv oder xml Format speichert. 
 
-Detaillierte Beschreibung:
+### Detaillierte Beschreibung:
 1.	Datenerfassung (Ubuntu Serven in einen von unsere Visualbox):
 o	Der Script erhebt in konfigurierbaren Intervallen (z.B. alle 5 oder 15 Minuten) lokale Metriken:
 	Disk Usage: Von allen Partitionen (z.B. /, /var), dargestellt in Prozent und GB.
@@ -33,7 +34,12 @@ Verwendet die Matplotlib, um die folgenden Diagramme zu erstellen:
 4.	System Log Analysieren
 o	Bei der Analyse von /var/log/syslog werden Schlüsselwörter wie „error“, „failed“, „oom“, „i/o“, „disk“, „warning“ und „restart“ gefunden. Wenn diese Schlüsselwörter im Protokoll erscheinen, wird eine Systembenachrichtigung (ein Popup auf dem Ubuntu-Desktop) generiert.
 
-## How to use
+### Programmiersprache
+1. Python
+2. 
+
+
+## Installation
 
 ```
 cd existing_repo
