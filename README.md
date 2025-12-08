@@ -35,6 +35,7 @@ o	Bei der Analyse von /var/log/syslog werden Schlüsselwörter wie „error“, 
 
 ## How to use
 
+```
 cd existing_repo
 git remote add origin https://git-iit.fh-joanneum.at/msd24-scripting/server-monitor.git
 git branch -M main
