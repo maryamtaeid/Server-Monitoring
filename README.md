@@ -4,9 +4,9 @@
 Server Monitoring System
 
 ## Projektbeteiligten
-1 Rozaliya Aleksandrova
-2 Maryam Taeid
-3 Liyu Wu
+1. Rozaliya Aleksandrova
+2. Maryam Taeid
+3. Liyu Wu
 
 ## Description
 Entwicklung Monitoring Script Datei, die die Vitaldaten einen Ubuntu Server in Echtzeit erfasst, daten in .csv oder xml Format speichert. 
