@@ -1,51 +1,75 @@
-# Server Monitor
+# Server Monitoring System
 
-## Name
-Server Monitoring System
+## Projektbeteiligte
+- Rozaliya Aleksandrova
+- Maryam Taeid
+- Liyu Wu
 
-## Projektbeteiligten
-1. Rozaliya Aleksandrova
-2. Maryam Taeid
-3. Liyu Wu
+---
 
 ## Projektbeschreibung
-### das Ziel des Projekts
-Entwicklung Monitoring Script Datei, die die Vitaldaten einen Ubuntu Server in Echtzeit erfasst, daten in .csv oder xml Format speichert. 
+Dieses Projekt implementiert ein Monitoring-System für einen Ubuntu-Server.  
+Es sammelt Vitaldaten (CPU, RAM, Disk) in konfigurierbaren Intervallen, speichert die Daten als Zeitreihe im CSV- oder XML-Format und erstellt Diagramme zur Visualisierung.  
+Zusätzlich analysiert ein Log-Analyzer die Datei `/var/log/syslog` und erzeugt Desktop-Benachrichtigungen, wenn definierte Schlüsselwörter gefunden werden.
 
-### Detaillierte Beschreibung:
-1.	Datenerfassung (Ubuntu Serven in einen von unsere Visualbox):
-o	Der Script erhebt in konfigurierbaren Intervallen (z.B. alle 5 oder 15 Minuten) lokale Metriken:
-	Disk Usage: Von allen Partitionen (z.B. /, /var), dargestellt in Prozent und GB.
-	RAM Usage: Auslastung von Arbeitsspeicher.
-o	Der Script speichert diese Daten in einen oder meheren Datei.
+---
 
-2.	Datenhaltung:
-o	Die Daten werden strukturiert in einer .csv oder .xml Datei  gespeichert. Jeder Datensatz erhält einen Zeitstempel, um Zeitreihen zu ermöglichen.
+## Features
 
-3.	Visualisierung:
-o	Das Herzstück ist ein python-basiertes Interface, das gesammelten Daten visualisiert.
-o	Disk/RAM Usage: 
-Verwendet die Matplotlib, um die folgenden Diagramme zu erstellen:
-CPU-Liniendiagramm
-Speichernutzungs(in GB)-Liniendiagramm
-Speichernutzungs(in %) -Liniendiagramm
-Festplattennutzungs-Liniendiagramm
+### Datenerfassung (System Monitoring)
+- CPU-Auslastung (%)
+- RAM-Auslastung
+  - Used / Total / Available (GB)
+  - Used (%)
+- Festplattenauslastung für definierte Partitionen (z.B. `/`, `/var`)
+  - Total / Used / Free (GB)
+  - Used (%)
 
-4.	System Log Analysieren
-o	Bei der Analyse von /var/log/syslog werden Schlüsselwörter wie „error“, „failed“, „oom“, „i/o“, „disk“, „warning“ und „restart“ gefunden. Wenn diese Schlüsselwörter im Protokoll erscheinen, wird eine Systembenachrichtigung (ein Popup auf dem Ubuntu-Desktop) generiert.
+### Datenhaltung
+- Speicherung als Zeitreihe (jeder Eintrag enthält einen Zeitstempel)
+- Ausgabeformat: CSV oder XML (konfigurierbar)
 
-### Programmiersprache
-1. Python
-2. 
+### Visualisierung (Matplotlib)
+Es werden folgende Diagramme erzeugt und in `./plots/` gespeichert:
+- CPU-Liniendiagramm
+- RAM-Nutzung (GB) – Liniendiagramm
+- RAM-Nutzung (%) – Liniendiagramm
+- Disk-Nutzung (%) – Liniendiagramm (für alle Partitionen aus der Konfiguration)
 
+### System Log Analyse + Desktop Notification
+- Überwacht `/var/log/syslog`
+- Sucht nach Schlüsselwörtern:
+  - `error`, `failed`, `oom`, `i/o`, `disk`, `warning`, `restart`
+- Bei Fund wird eine Desktop-Benachrichtigung erzeugt (`notify-send`)
+
+---
+
+## Projektstruktur
+
+```txt
+server-monitor/
+├─ .gitignore
+├─ README.md
+├─ config.json
+├─ requirements.txt
+├─ start_monitoring.sh
+├─ monitor.py
+├─ log_analyzer.py
+└─ visualizer.py
 
 ## Installation
-
-```
 cd existing_repo
 git remote add origin https://git-iit.fh-joanneum.at/msd24-scripting/server-monitor.git
 git branch -M main
 git push -uf origin main
-```
 
+### Voraussetzungen
+- Ubuntu/Linux
+- Python 3
+- `pip` / `pip3`
+- Für Desktop-Benachrichtigungen: `notify-send` (Ubuntu Paket: `libnotify-bin`)
 
+### Setup
+```bash
+python3 -m pip install -r requirements.txt
+chmod +x start_monitoring.sh
