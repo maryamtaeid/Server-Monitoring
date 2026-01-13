@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+env/
+venv/
+ENV/
+.venv/
+
+# Data files (generated output)
+data/
+*.csv
+*.xml
+
+# Plots / charts (generated output)
+plots/
+*.png
+
+# Log files
+*.log
+nohup.out
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Config file (optional: uncomment if it contains sensitive info)
+# config.json
