@@ -1,0 +1,7 @@
+{
+  "interval": 300,
+  "data_format": "csv",
+  "data_dir": "./data",
+  "partitions": ["/", "/var"],
+  "log_file": "/var/log/syslog"
+}
