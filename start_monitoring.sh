@@ -64,6 +64,33 @@ case $choice in
         echo "Data collection monitor PID: $MONITOR_PID"
         echo "Log analyzer PID: $ANALYZER_PID"
         echo ""
+
+        
+        echo "=== Data Visualization ==="
+        echo " Services are now collecting data in background."
+        echo " You can generate  visualizations by running:"
+        echo "   1) Now (with existing data):"
+        echo "   2) Later (after more data has been collected):"
+        echo "   3) Skip visualizations"
+        echo ""
+        read -p "Please select [1-3]: " viz_choice
+        case $viz_choice in
+            1)
+                echo "Generating visualizations now..."
+                python3 visualizer.py
+                ;;
+            2)
+                echo "Run './start_monitoring.sh' again later and select option 3 to generate visualizations"         
+                echo " or run 'python3 visualizer.py' directly."
+                ;;
+            3)
+                echo "Skipping visualizations."
+                ;;
+            *)
+                echo "Invalid selection, skipping visualizations."
+                ;;
+        esac
+        echo ""
         echo "To stop services, run:"
         echo "  kill $MONITOR_PID"
         echo "  sudo kill $ANALYZER_PID"
