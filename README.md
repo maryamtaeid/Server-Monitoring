@@ -123,6 +123,45 @@ Please select [1-6]:
 | **3. Visualisierungen** | `python3 visualizer.py` | Alle Diagramme generieren |
 | | `python3 visualizer.py -f ./data/monitoring_20240115.csv` | Mit bestimmter Datendatei |
 | | `python3 visualizer.py -o ./my_plots` | Ausgabe in eigenes Verzeichnis |
-| **4. HTML Dashboard** | `python3 dashboard.py` | Dashboard generieren |
+| **4. HTML Dashboard** | `python3 dashboard_html.py` | Dashboard generieren |
 | | *(Automatisch öffnen)* | Dashboard wird automatisch im Browser geöffnet<br>Falls nicht: `./html_reports/dashboard.html` öffnen |
+```
+
+### Fehlerbehebung
+
+***Häufige Probleme:***
+
+1. "Permission denied" bei `log_analyzer.py`
+
+**Lösung 1:** Mit sudo ausführen
+```
+sudo python3 log_analyzer.py
+```
+
+**Lösung 2:** Benutzer zur adm-Gruppe hinzufügen
+```
+sudo usermod -a -G adm $USER
+```
+Danach ab- und wieder anmelden
+
+2. "ModuleNotFoundError: No module named 'psutil'"
+
+**Python Abhängigkeiten installieren**
+```
+pip install -r requirements.txt
+```
+**Oder einzeln**
+pip install psutil pandas matplotlib
+
+3. "No data files found"
+
+**Zuerst Daten sammeln**
+```
+python3 monitor.py --once
+```
+4. Dashboard öffnet nicht automatisch Browser
+
+**Manuell öffnen**
+```
+xdg-open ./html_reports/dashboard.html  # Linux
 ```
