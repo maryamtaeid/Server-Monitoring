@@ -110,9 +110,8 @@ Please select [1-6]:
 
 2.  **Einzelne Komponenten direkt starten**
 
-```
 | Komponente | Befehl | Beschreibung |
-|------------|--------|--------------|
+| :--- | :--- | :--- |
 | **1. Datenerfassung** | `python3 monitor.py --once` | Einmalige Datenerfassung |
 | | `python3 monitor.py` | Kontinuierliche Erfassung (alle 5 Minuten) |
 | | `python3 monitor.py -i 60` | Mit angepasstem Intervall (z.B. 60 Sekunden) |
@@ -125,7 +124,6 @@ Please select [1-6]:
 | | `python3 visualizer.py -o ./my_plots` | Ausgabe in eigenes Verzeichnis |
 | **4. HTML Dashboard** | `python3 dashboard_html.py` | Dashboard generieren |
 | | *(Automatisch öffnen)* | Dashboard wird automatisch im Browser geöffnet<br>Falls nicht: `./html_reports/dashboard.html` öffnen |
-```
 
 ### Fehlerbehebung
 
