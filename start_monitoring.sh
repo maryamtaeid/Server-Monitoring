@@ -29,9 +29,10 @@ echo "1) Data Collection Monitor (monitor.py)"
 echo "2) Log Analyzer (log_analyzer.py) - Requires sudo permissions"
 echo "3) Generate Visualizations (visualizer.py)"
 echo "4) Start All Services (Monitor + Log Analyzer, run in background)"
-echo "5) Exit"
+echo "5) Generate HTML Dashboard "
+echo "6) Exit"
 echo ""
-read -p "Please select [1-5]: " choice
+read -p "Please select [1-6]: " choice
 
 case $choice in
     1)
@@ -80,7 +81,7 @@ case $choice in
                 python3 visualizer.py
                 ;;
             2)
-                echo "Run './start_monitoring.sh' again later and select option 3 to generate visualizations"         
+                echo "Run './start_monitoring.sh' again later and select option 3 to generate visualizations"
                 echo " or run 'python3 visualizer.py' directly."
                 ;;
             3)
@@ -100,6 +101,13 @@ case $choice in
         echo "  tail -f log_analyzer.log"
         ;;
     5)
+        echo "Generating HTML Dashboard"
+        echo ""
+        echo "Dashboard will be saved in './html_reports/' directory"
+        echo ""
+        python3 dashboard_html.py
+        ;;
+    6)
         echo "Exiting"
         exit 0
         ;;
