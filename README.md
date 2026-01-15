@@ -1,6 +1,7 @@
 # Server Monitoring System
 
 ## Projektbeteiligte
+
 - Rozaliya Aleksandrova
 - Maryam Taeid
 - Liyu Wu
@@ -36,6 +37,12 @@ Es werden folgende Diagramme erzeugt und in `./plots/` gespeichert:
 - RAM-Nutzung (%) – Liniendiagramm
 - Disk-Nutzung (%) – Liniendiagramm (für alle Partitionen aus der Konfiguration)
 
+### HTML Dashboard (gespeicher in ./html_report/) 
+- Interaktive Web-Oberfäche mit Dark/Light Mode
+- Automatishe Aktualizierung alle 5 Minuten
+- Einbettung Aller Diagrame
+- Systemstatistiken (Durchschnittswerte)
+
 ### System Log Analyse + Desktop Notification
 - Überwacht `/var/log/syslog`
 - Sucht nach Schlüsselwörtern:
@@ -56,6 +63,7 @@ server-monitor/
 ├─ monitor.py
 ├─ log_analyzer.py
 └─ visualizer.py
+└─ dashboard_html.py
 
 ## Installation
 cd existing_repo
@@ -73,3 +81,48 @@ git push -uf origin main
 ```bash
 python3 -m pip install -r requirements.txt
 chmod +x start_monitoring.sh
+```
+
+### Verwendung
+
+1.  **Hautmenü** (Empfolen)
+
+```
+bash
+./start_monitoring.sh
+
+==========================================
+Ubuntu Server Monitoring System
+==========================================
+
+Checking Python dependencies...
+
+Please select a service to start:
+1) Data Collection Monitor (monitor.py)
+2) Log Analyzer (log_analyzer.py) - Requires sudo permissions
+3) Generate Visualizations (visualizer.py)
+4) Start All Services (Monitor + Log Analyzer, run in background)
+5) Generate HTML Dashboard 
+6) Exit
+
+Please select [1-6]:
+```
+
+2.  **Einzelne Komponenten direkt starten**
+
+```
+| Komponente | Befehl | Beschreibung |
+|------------|--------|--------------|
+| **1. Datenerfassung** | `python3 monitor.py --once` | Einmalige Datenerfassung |
+| | `python3 monitor.py` | Kontinuierliche Erfassung (alle 5 Minuten) |
+| | `python3 monitor.py -i 60` | Mit angepasstem Intervall (z.B. 60 Sekunden) |
+| | `python3 monitor.py -c config_custom.json` | Mit eigener Konfigurationsdatei |
+| **2. Log Analyzer** | `sudo python3 log_analyzer.py` | Mit Root-Rechten (für /var/log/syslog Zugriff erforderlich) |
+| | `sudo python3 log_analyzer.py -i 30` | Mit angepasstem Intervall (z.B. 30 Sekunden) |
+| | `sudo python3 log_analyzer.py -k error warning critical` | Mit eigenen Schlüsselwörtern |
+| **3. Visualisierungen** | `python3 visualizer.py` | Alle Diagramme generieren |
+| | `python3 visualizer.py -f ./data/monitoring_20240115.csv` | Mit bestimmter Datendatei |
+| | `python3 visualizer.py -o ./my_plots` | Ausgabe in eigenes Verzeichnis |
+| **4. HTML Dashboard** | `python3 dashboard.py` | Dashboard generieren |
+| | *(Automatisch öffnen)* | Dashboard wird automatisch im Browser geöffnet<br>Falls nicht: `./html_reports/dashboard.html` öffnen |
+```
